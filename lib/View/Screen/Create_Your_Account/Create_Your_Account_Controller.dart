@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/App_Routes/app_routes.dart';
+import '../../../service/api_client.dart';
 
 class CreateYourAccountController extends GetxController {
   int buttonIndex = 0;
@@ -23,6 +24,8 @@ class CreateYourAccountController extends GetxController {
   // simple email regex
   final _emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
 
+
+
   @override
   void onClose() {
     nameController.dispose();
@@ -37,14 +40,18 @@ class CreateYourAccountController extends GetxController {
 
   void toggleAgree(bool? v) => agree.value = v ?? false;
 
-  void createAccount() {
+
+
+  bool isloading=false;
+
+  createAccount(String Url) async {
     final name = nameController.text.trim();
     final email = emailController.text.trim();
     final phone = phoneController.text.trim();
-    final pass = passwordController.text;
-    final confirm = confirmPasswordController.text;
+    final pass = passwordController.text.trim();
+    final confirm = confirmPasswordController.text.trim();
 
-    // Validations
+    //  Validation checks first
     if (name.isEmpty) {
       _showError("Please enter your full name");
       return;
@@ -61,7 +68,6 @@ class CreateYourAccountController extends GetxController {
       _showError("Please enter your phone number");
       return;
     }
-    // optional: simple phone validation (adjust as needed per locale)
     if (phone.length < 8) {
       _showError("Please enter a valid phone number");
       return;
@@ -87,17 +93,31 @@ class CreateYourAccountController extends GetxController {
       return;
     }
 
-    // If all good — here you would normally call your API to create account.
-    // For now we'll simulate success and navigate to HomePage.
-    Get.snackbar(
-      "Success",
-      "Account created successfully",
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.green.withOpacity(0.1),
-    );
+    //  If all validation passes, now call API
+    isloading = true;
+    update();
 
-    Get.offAllNamed(AppRoutes.otpSignUp);
+    Map<String, String> body = {
+      "name": name,
+      "email": email,
+      "contact": phone,
+      "countryCode": "+880",
+      "password": pass,
+    };
+
+    var response = await ApiClient.postData(Url, body);
+
+    isloading = false;
+    update();
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      Get.snackbar("Success", "Account created successfully");
+      Get.offAllNamed(AppRoutes.otpSignUp);
+    } else {
+      _showError("Failed to create account. Try again later.");
+    }
   }
+
 
   void _showError(String message) {
     Get.snackbar(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:product_delivery_apps/service/api_url.dart';
 import '../../../core/App_Routes/app_routes.dart';
 import '../../Widgegt/Custom_design/Continue_with_Google_Button.dart';
 import '../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
@@ -300,7 +301,7 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                   CustomButttonDesign(
                     text: "Continue",
                     onPressed: () {
-                      authController.createAccount();
+                      authController.createAccount(ApiConstant.signUp);
                     },
                   ),
 

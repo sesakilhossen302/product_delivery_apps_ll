@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:product_delivery_apps/View/Widgegt/Custom_loader/custom_loader.dart';
+import 'package:product_delivery_apps/service/api_url.dart';
 import '../../../../core/App_Routes/app_routes.dart';
 import '../../../Widgegt/Custom_design/Continue_with_Google_Button.dart';
 import '../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
@@ -143,12 +145,21 @@ class _SignInPageState extends State<SignInPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+               SizedBox(height: 16),
 
               /// Sign In button uses controller.signIn()
+
+
+
+                controller.isloading==true?
+                    CustomLoader():
+
+
               CustomButttonDesign(
                 text: "Sign In",
-                onPressed: controller.signIn,
+                onPressed: (){
+                  controller.signIn(ApiConstant.signIn);
+                }
               ),
               const SizedBox(height: 12),
               const Align(

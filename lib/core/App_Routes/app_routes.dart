@@ -5,7 +5,7 @@ import '../../View/Screen/Authentication_Screen/OTP_Screen/OTP_Screen.dart';
 import '../../View/Screen/Authentication_Screen/Reset_Password/Reset_Password.dart';
 import '../../View/Screen/Authentication_Screen/Sign_In/Sign_In_Page.dart';
 import '../../View/Screen/Create_Your_Account/Create_Your_Account.dart';
-import '../../View/Screen/Create_Your_Account/OTP_Sign_Up.dart';
+import '../../View/Screen/Create_Your_Account/OTP_Sign_Up.dart' hide OtpScreen;
 import '../../View/Screen/Details_Page/Details_Page1.dart';
 import '../../View/Screen/Details_Page/Details_Page2.dart';
 import '../../View/Screen/Details_Page/Details_Page3.dart';
@@ -55,7 +55,7 @@ class AppRoutes {
     GetPage(name: onBoarding3, page: () => OnboardingScreen3()),
     GetPage(name: signinpage, page: () => SignInPage()),
     GetPage(name: forgotpassword, page: () => ForgotPassword()),
-    GetPage(name: otpScreen, page: () => OtpScreen()),
+    GetPage(name: otpScreen, page: () => OtpScreen(email: "")),
     GetPage(name: resetPassword, page: () => ResetPassword()),
     GetPage(name: createAccount, page: () => CreateYourAccount()),
     GetPage(name: otpSignUp, page: () => OtpSignUp()),

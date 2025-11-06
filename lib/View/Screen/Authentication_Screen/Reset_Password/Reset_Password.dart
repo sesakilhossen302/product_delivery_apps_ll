@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:product_delivery_apps/service/api_url.dart';
 
 
 import '../../../../core/App_Routes/app_routes.dart';
@@ -146,8 +147,8 @@ class _ResetPasswordState extends State<ResetPassword> {
               const SizedBox(height: 24),
               CustomButttonDesign(
                 text: "Save Changes",
-                onPressed: () {
-                  if (!controller.validatePassword()) return;
+                onPressed: () async {
+                  if (! await controller.validatePassword(ApiConstant.resetPassword)) return;
                   showDialog(
                     context: context,
                     builder: (_) => AlertDialog(

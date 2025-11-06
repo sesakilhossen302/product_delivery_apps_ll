@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:product_delivery_apps/service/api_client.dart';
+
+import '../../../../core/App_Routes/app_routes.dart';
 
 class ResetPasswordController extends GetxController {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  bool validatePassword() {
-    String password = passwordController.text.trim();
-    String confirmPassword = confirmPasswordController.text.trim();
+  validatePassword(String Url) async {
+    final password = passwordController.text.trim();
+    final confirmPassword = confirmPasswordController.text.trim();
 
     if (password.isEmpty || confirmPassword.isEmpty) {
       Get.snackbar("Error", "Please fill in both password fields",
@@ -30,9 +33,18 @@ class ResetPasswordController extends GetxController {
       return false;
     }
 
-    return true;
-  }
-
+  Map<String, String> body = {
+    "newPassword": password,
+    "confirmPassword": confirmPassword,
+  };
+    var response = await ApiClient.postData(Url, body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      Get.snackbar("Success", "Password changed successfully");
+      Get.offAllNamed(AppRoutes.signinpage);
+    } else {
+      Get.snackbar("","Failed to change password. try again later.");
+    }
+}
   @override
   void onClose() {
     passwordController.dispose();

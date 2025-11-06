@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:product_delivery_apps/service/api_url.dart';
 
 import '../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
 import 'Forgot_Password_Controller.dart';
@@ -14,6 +15,11 @@ class ForgotPassword extends StatefulWidget {
 
 class _ForgotPasswordState extends State<ForgotPassword> {
   late final ForgotPasswordController controller;
+  bool isloading=false;
+
+
+
+
   @override
   void initState(){
     super.initState();
@@ -31,7 +37,9 @@ class _ForgotPasswordState extends State<ForgotPassword> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_sharp, color: Color(0xff333333)),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Get.back();
+          },
         ),
       ),
       body: SingleChildScrollView(
@@ -71,7 +79,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    " Phone",
+                    " Email",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -80,10 +88,10 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                   ),
                   const SizedBox(height: 8),
                   TextField(
-                    controller: controller.PhoneController,
-                    keyboardType: TextInputType.phone,
+                    controller: controller.emailController,
+                    keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      labelText: "Ex : +980010101010",
+                      labelText: "Enter Email",
                       labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -101,9 +109,10 @@ class _ForgotPasswordState extends State<ForgotPassword> {
               CustomButttonDesign(
                 text: "Confirm",
                 onPressed: () {
-                  controller.signIn(); /// Call the signIn method
+                  controller.sendOTP(ApiConstant.forgetPassword);
                 },
               ),
+
 
             ],
           ),
