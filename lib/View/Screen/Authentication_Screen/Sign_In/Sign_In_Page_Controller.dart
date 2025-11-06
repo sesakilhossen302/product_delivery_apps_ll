@@ -11,11 +11,11 @@ class SignInController extends GetxController {
   /// Password visibility
   final RxBool isObscure = true.obs;
 
-  SignIn(){
+  SignIn( String Url){
 
     Map<String, String> body={
-      "":"",
-      "":""
+      "email":"${emailPhoneController.text}",
+      "password":"${passwordController.text}"
 
     };
 
