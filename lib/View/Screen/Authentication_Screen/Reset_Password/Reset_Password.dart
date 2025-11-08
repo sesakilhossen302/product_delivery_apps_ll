@@ -20,6 +20,7 @@ class _ResetPasswordState extends State<ResetPassword> {
 
   bool _isObscure = true;
   bool _isObscure2 = true;
+  bool _isObscure3 = true;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,9 @@ class _ResetPasswordState extends State<ResetPassword> {
             Icons.arrow_back_ios_sharp,
             color: Color(0xff333333),
           ),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Get.back();
+          }
         ),
       ),
       body: SingleChildScrollView(
@@ -67,8 +70,48 @@ class _ResetPasswordState extends State<ResetPassword> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+
                   Text(
-                    "Password",
+                    "Current Password",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xff000000),
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: controller.currentPasswordController,
+                    keyboardType: TextInputType.name,
+                   obscureText: _isObscure3,
+                    decoration: InputDecoration(
+                      labelText: "Current Password",
+                      labelStyle: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xff989898),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isObscure3 ? Icons.visibility_off : Icons.visibility,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _isObscure3 = !_isObscure3;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  Text(
+                    "New Password",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -82,7 +125,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                     keyboardType: TextInputType.name,
                     obscureText: _isObscure2,
                     decoration: InputDecoration(
-                      labelText: "Create a password",
+                      labelText: "Create a New password",
                       labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -148,7 +191,7 @@ class _ResetPasswordState extends State<ResetPassword> {
               CustomButttonDesign(
                 text: "Save Changes",
                 onPressed: () async {
-                  if (! await controller.validatePassword(ApiConstant.resetPassword)) return;
+                  if (! await controller.validatePassword(ApiConstant.changePassword)) return;
                   showDialog(
                     context: context,
                     builder: (_) => AlertDialog(
@@ -198,6 +241,14 @@ class _ResetPasswordState extends State<ResetPassword> {
                   );
                 },
               ),
+              // SizedBox(height: 24),
+              // CustomButttonDesign(
+              //   text: "Login",
+              //   onPressed: () {
+              //     Get.toNamed(AppRoutes.signinpage);
+              //   },
+              // ),
+
             ],
           ),
         ),

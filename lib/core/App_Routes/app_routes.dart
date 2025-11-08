@@ -4,8 +4,10 @@ import '../../View/Screen/Authentication_Screen/Forgot_Password/Forgot_Password.
 import '../../View/Screen/Authentication_Screen/OTP_Screen/OTP_Screen.dart';
 import '../../View/Screen/Authentication_Screen/Reset_Password/Reset_Password.dart';
 import '../../View/Screen/Authentication_Screen/Sign_In/Sign_In_Page.dart';
-import '../../View/Screen/Create_Your_Account/Create_Your_Account.dart';
-import '../../View/Screen/Create_Your_Account/OTP_Sign_Up.dart' hide OtpScreen;
+import '../../View/Screen/Create_Your_Account/Create_Rider/Create_Your_Ride_Account/create_Your_Ride_Account.dart';
+import '../../View/Screen/Create_Your_Account/Create_User/Create_Your_Account.dart';
+import '../../View/Screen/Create_Your_Account/Create_User/Verify_email/OTP_Verify_Email/OTP_Sign_Up.dart';
+import '../../View/Screen/Create_Your_Account/Create_User/Verify_email/verify_email.dart';
 import '../../View/Screen/Details_Page/Details_Page1.dart';
 import '../../View/Screen/Details_Page/Details_Page2.dart';
 import '../../View/Screen/Details_Page/Details_Page3.dart';
@@ -43,6 +45,8 @@ class AppRoutes {
   static const detailsPage4 = "/detailsPage4";
   static const detailsPage5 = "/detailsPage5";
   static const fukkScreenSheet2 = "/fukkScreenSheet2";
+  static const verifyEmail = "/verifyEmail";
+  static const createRiderAccount = "/CreateYourRideAccount";
 
 
 
@@ -58,7 +62,7 @@ class AppRoutes {
     GetPage(name: otpScreen, page: () => OtpScreen(email: "")),
     GetPage(name: resetPassword, page: () => ResetPassword()),
     GetPage(name: createAccount, page: () => CreateYourAccount()),
-    GetPage(name: otpSignUp, page: () => OtpSignUp()),
+    GetPage(name: otpSignUp, page: () => OtpSignUp(email: '',)),
     GetPage(name: homePage, page: () => HomePageScreen()),
     GetPage(name: detailsPage1, page: () => DetailsPage1()),
     GetPage(name: detailsPage2, page: () => DetailsPage2()),
@@ -66,5 +70,7 @@ class AppRoutes {
     GetPage(name: detailsPage4, page: () => DetailsPage4()),
     GetPage(name: detailsPage5, page: () => DetailsPage5()),
     GetPage(name: fukkScreenSheet2, page: () => FukkScreenSheet2()),
+    GetPage(name: verifyEmail, page: () => VerifyEmail()),
+    GetPage(name: createRiderAccount, page: () => CreateYourRideAccount()),
   ];
 }

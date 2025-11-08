@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:product_delivery_apps/helper/shared_prefe/shared_prefe.dart';
 
 import '../../../core/App_Routes/app_routes.dart';
 
@@ -11,7 +12,9 @@ class CustomButttonOnboardingSignIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
+      onTap: () async {
+        await SharePrefsHelper.setBool(
+            SharedPreferenceValue.isOnboarding, true);
         Get.toNamed(AppRoutes.signinpage);
       },
       child: Container(

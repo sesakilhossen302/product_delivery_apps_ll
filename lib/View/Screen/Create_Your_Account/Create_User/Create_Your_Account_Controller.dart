@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/App_Routes/app_routes.dart';
-import '../../../service/api_client.dart';
+import '../../../../core/App_Routes/app_routes.dart';
+import '../../../../service/api_client.dart';
 
 class CreateYourAccountController extends GetxController {
   int buttonIndex = 0;
+  //RxString selectedRole = "USER".obs;
 
   void setButtonIndex(int index) {
     buttonIndex = index;
     update();
   }
+
+  // void selectRole(String role) {
+  //   selectedRole.value = role;
+  // }
 
   // Text controllers
   final nameController = TextEditingController();
@@ -99,10 +104,12 @@ class CreateYourAccountController extends GetxController {
 
     Map<String, String> body = {
       "name": name,
+      "role": "USER",
       "email": email,
       "contact": phone,
       "countryCode": "+880",
       "password": pass,
+      "location": "Dhaka, Bangladesh"
     };
 
     var response = await ApiClient.postData(Url, body);
@@ -112,9 +119,12 @@ class CreateYourAccountController extends GetxController {
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       Get.snackbar("Success", "Account created successfully");
-      Get.offAllNamed(AppRoutes.otpSignUp);
-    } else {
-      _showError("Failed to create account. Try again later.");
+
+
+
+      Get.toNamed(AppRoutes.verifyEmail);
+    } if(response.statusCode==501 || response.statusCode==502){
+      Get.snackbar("", "Something went wrong, Please try again later");
     }
   }
 

@@ -12,6 +12,8 @@ class SharedPreferenceValue {
   static const String teacherType="teacherType";
   static const String studentId="studentId";
   static const String creatorId="studentId";
+  static const String key = 'seenOnboarding';
+
 }
 
 class SharePrefsHelper {

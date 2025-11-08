@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import '../../../core/App_Routes/app_routes.dart';
-
+import '../../../helper/shared_prefe/shared_prefe.dart';
 
 class CustomButttonSignUpDesign extends StatelessWidget {
   const CustomButttonSignUpDesign({super.key});
@@ -10,18 +9,19 @@ class CustomButttonSignUpDesign extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        /// Handle button tap
+      onTap: () async {
+        await SharePrefsHelper.setBool(
+            SharedPreferenceValue.isOnboarding, true);
         Get.toNamed(AppRoutes.createAccount);
       },
       child: Container(
         width: 295,
         height: 52,
         decoration: BoxDecoration(
-          color: Color(0xff139F25),
+          color: const Color(0xff139F25),
           borderRadius: BorderRadius.circular(26),
         ),
-        child: Center(
+        child: const Center(
           child: Text(
             "Sign Up",
             style: TextStyle(

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:product_delivery_apps/service/api_url.dart';
-import '../../../core/App_Routes/app_routes.dart';
-import '../../Widgegt/Custom_design/Continue_with_Google_Button.dart';
-import '../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
+import '../../../../core/App_Routes/app_routes.dart';
+import '../../../Widgegt/Custom_design/Continue_with_Google_Button.dart';
+import '../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
 import 'Create_Your_Account_Controller.dart';
 
 class CreateYourAccount extends StatefulWidget {
@@ -72,73 +72,136 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                   return Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // User Button
-                      SizedBox(
-                        width: 141,
-                        height: 48,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: controller.buttonIndex == 0
-                                ? const Color(0xff139F25)
-                                : Colors.white,
-                            shape: RoundedRectangleBorder(
+                      /// User Button
+
+                      GestureDetector(
+                        onTap: (){
+                          //controller.selectRole("RIDER");
+                        },
+                        child: Container(
+                          width: 141,
+                          height: 48,
+                          decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(6),
-                              side: const BorderSide(
-                                color: Color(0xff139F25),
-                                width: 1,
+                              color: Color(0xff139F25)
+                          ),
+
+                          child: Center(
+                            child: Text("User",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white,
                               ),
                             ),
                           ),
-                          onPressed: () {
-                            controller.setButtonIndex(0);
-                          },
-                          child: Text(
-                            "User",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: controller.buttonIndex == 0
-                                  ? Colors.white
-                                  : Colors.black,
-                            ),
-                          ),
+
+
+
                         ),
                       ),
+
+
+                      // SizedBox(
+                      //   width: 141,
+                      //   height: 48,
+                      //   child: ElevatedButton(
+                      //     style: ElevatedButton.styleFrom(
+                      //       backgroundColor: controller.buttonIndex == 0
+                      //           ? const Color(0xff139F25)
+                      //           : Colors.white,
+                      //       shape: RoundedRectangleBorder(
+                      //         borderRadius: BorderRadius.circular(6),
+                      //         side: const BorderSide(
+                      //           color: Color(0xff139F25),
+                      //           width: 1,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //     onPressed: () {
+                      //       controller.selectRole("USER");
+                      //       controller.setButtonIndex(0);
+                      //     },
+                      //     child: Text(
+                      //       "User",
+                      //       style: TextStyle(
+                      //         fontSize: 14,
+                      //         fontWeight: FontWeight.w500,
+                      //         color: controller.buttonIndex == 0
+                      //             ? Colors.white
+                      //             : Colors.black,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
 
                       const SizedBox(width: 20),
 
-                      // Rider Button
-                      SizedBox(
-                        width: 141,
-                        height: 48,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: controller.buttonIndex == 1
-                                ? const Color(0xff139F25)
-                                : Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6),
-                              side: const BorderSide(
-                                color: Color(0xff139F25),
-                                width: 1,
+                      /// Rider Button
+                      GestureDetector(
+                          onTap: (){
+                            //controller.selectRole("USER");
+                            Get.toNamed(AppRoutes.createRiderAccount);
+                          },
+                          child: Container(
+                            width: 141,
+                            height: 48,
+                            decoration: BoxDecoration(
+                                color: Color(0xffFFFFFF),
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(
+                                    color: Color(0xff139F25),
+                                    width: 1
+
+                                )
+                            ),
+
+                            child: Center(
+                              child: Text(
+                                "Rider",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
-                          ),
-                          onPressed: () {
-                            controller.setButtonIndex(1);
-                          },
-                          child: Text(
-                            "Rider",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: controller.buttonIndex == 1
-                                  ? Colors.white
-                                  : Colors.black,
-                            ),
-                          ),
-                        ),
+                          )
                       ),
+
+                      // SizedBox(
+                      //   width: 141,
+                      //   height: 48,
+                      //   child: ElevatedButton(
+                      //     style: ElevatedButton.styleFrom(
+                      //       backgroundColor: controller.buttonIndex == 1
+                      //           ? const Color(0xff139F25)
+                      //           : Colors.white,
+                      //       shape: RoundedRectangleBorder(
+                      //         borderRadius: BorderRadius.circular(6),
+                      //         side: const BorderSide(
+                      //           color: Color(0xff139F25),
+                      //           width: 1,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //     onPressed: () {
+                      //       Get.toNamed(AppRoutes.createRiderAccount);
+                      //       controller.setButtonIndex(1);
+                      //       controller.selectRole("RIDER");
+                      //     },
+                      //     child: Text(
+                      //       "Rider",
+                      //       style: TextStyle(
+                      //         fontSize: 14,
+                      //         fontWeight: FontWeight.w500,
+                      //         color: controller.buttonIndex == 1
+                      //             ? Colors.white
+                      //             : Colors.black,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
                     ],
                   );
                 },
