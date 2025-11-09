@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:product_delivery_apps/View/Screen/Create_Your_Account/Create_Rider/Create_Your_Ride_Account/Ride_Verify_Email/Ride_Verify_Email_Controller.dart';
 
+import '../../../../../../service/api_url.dart';
 import '../../../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
 
 class RideVerifyEmail extends StatefulWidget {
@@ -109,7 +110,7 @@ class _RideVerifyEmailState extends State<RideVerifyEmail> {
               CustomButttonDesign(
                 text: "Confirm",
                 onPressed: () {
-                  //controller.verifyEmail(ApiConstant.forgetPassword);
+                  controller.RideverifyEmail(ApiConstant.RideforgetPassword);
                 },
               ),
             ],

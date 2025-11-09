@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:product_delivery_apps/service/api_url.dart';
-
-import '../../../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
+import '../../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
 import 'OTP_Sign_Up_Controller.dart';
 
 

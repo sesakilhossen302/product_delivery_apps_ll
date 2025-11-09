@@ -1,21 +1,11 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/App_Routes/app_routes.dart';
-import '../../../../service/api_client.dart';
+import 'package:http/http.dart' as http;
+import 'package:product_delivery_apps/View/Screen/Create_Your_Account/Create_User/OTP_Verify_Email/OTP_Sign_Up.dart';
+import '../../../../service/api_url.dart';
 
 class CreateYourAccountController extends GetxController {
-  int buttonIndex = 0;
-  //RxString selectedRole = "USER".obs;
-
-  void setButtonIndex(int index) {
-    buttonIndex = index;
-    update();
-  }
-
-  // void selectRole(String role) {
-  //   selectedRole.value = role;
-  // }
-
   // Text controllers
   final nameController = TextEditingController();
   final emailController = TextEditingController();
@@ -23,13 +13,10 @@ class CreateYourAccountController extends GetxController {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  // Agree checkbox as observable
   final agree = false.obs;
-
-  // simple email regex
   final _emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
 
-
+  RxBool isLoading = false.obs;
 
   @override
   void onClose() {
@@ -45,96 +32,83 @@ class CreateYourAccountController extends GetxController {
 
   void toggleAgree(bool? v) => agree.value = v ?? false;
 
+  // Method to select role (used by UI for navigation clarity)
+  // Although not strictly necessary for this controller, keeping it for UI consistency
+  String selectedRole = "USER";
+
+  void selectRole(String role) {
+    selectedRole = role;
+    update();
+  }
 
 
-  bool isloading=false;
-
-  createAccount(String Url) async {
+  /// Create User Account API Call
+  Future<void> createAccount() async {
     final name = nameController.text.trim();
     final email = emailController.text.trim();
     final phone = phoneController.text.trim();
     final pass = passwordController.text.trim();
     final confirm = confirmPasswordController.text.trim();
 
-    //  Validation checks first
-    if (name.isEmpty) {
-      _showError("Please enter your full name");
-      return;
-    }
-    if (email.isEmpty) {
-      _showError("Please enter your email address");
-      return;
-    }
-    if (!_isEmailValid(email)) {
-      _showError("Please enter a valid email address");
-      return;
-    }
-    if (phone.isEmpty) {
-      _showError("Please enter your phone number");
-      return;
-    }
-    if (phone.length < 8) {
-      _showError("Please enter a valid phone number");
-      return;
-    }
-    if (pass.isEmpty) {
-      _showError("Please enter a password");
-      return;
-    }
-    if (pass.length < 6) {
-      _showError("Password must be at least 6 characters");
-      return;
-    }
-    if (confirm.isEmpty) {
-      _showError("Please confirm your password");
-      return;
-    }
-    if (pass != confirm) {
-      _showError("Passwords do not match");
-      return;
-    }
-    if (!agree.value) {
-      _showError("Please accept Terms and Privacy Policy");
-      return;
-    }
+    /// Validation
+    if (name.isEmpty) return _showError("Please enter your full name");
+    if (email.isEmpty) return _showError("Please enter your email address");
+    if (!_isEmailValid(email)) return _showError("Please enter a valid email address");
+    if (phone.isEmpty) return _showError("Please enter your phone number");
+    if (phone.length < 8) return _showError("Please enter a valid phone number");
+    if (pass.isEmpty) return _showError("Please enter a password");
+    if (pass.length < 6) return _showError("Password must be at least 6 characters");
+    if (confirm.isEmpty) return _showError("Please confirm your password");
+    if (pass != confirm) return _showError("Passwords do not match");
+    if (!agree.value) return _showError("Please accept Terms and Privacy Policy");
 
-    //  If all validation passes, now call API
-    isloading = true;
-    update();
+    try {
+      isLoading.value = true;
 
-    Map<String, String> body = {
-      "name": name,
-      "role": "USER",
-      "email": email,
-      "contact": phone,
-      "countryCode": "+880",
-      "password": pass,
-      "location": "Dhaka, Bangladesh"
-    };
+      final fullUrl = Uri.parse("${ApiConstant.baseUrl}${ApiConstant.signUp}");
 
-    var response = await ApiClient.postData(Url, body);
+      final response = await http.post(
+        fullUrl,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          "name": name,
+          "role": "USER", // *** Key Fix: Role set to USER ***
+          "contact": phone,
+          "email": email,
+          "password": pass,
+          "countryCode": "+880",
+        }),
+      );
 
-    isloading = false;
-    update();
+      isLoading.value = false;
 
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      Get.snackbar("Success", "Account created successfully");
+      final responseBodyString = response.body;
+      print("Response status: ${response.statusCode}");
+      print("Response body: $responseBodyString");
+
+      final Map<String, dynamic> responseBody = jsonDecode(responseBodyString);
 
 
-
-      Get.toNamed(AppRoutes.verifyEmail);
-    } if(response.statusCode==501 || response.statusCode==502){
-      Get.snackbar("", "Something went wrong, Please try again later");
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        Get.snackbar("Success", "Account created successfully");
+        Get.offAll(() => OtpSignUp(email: email));
+      } else {
+        final errorMessage = responseBody['message'] ?? 'An unknown error occurred.';
+        _showError("Registration failed: $errorMessage");
+      }
+    } catch (e) {
+      isLoading.value = false;
+      _showError("Registration failed: $e");
     }
   }
-
 
   void _showError(String message) {
     Get.snackbar(
       "Error",
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.red.withOpacity(0.05),
+      backgroundColor: Colors.red.withOpacity(0.1),
+      colorText: Colors.black,
     );
   }
 }

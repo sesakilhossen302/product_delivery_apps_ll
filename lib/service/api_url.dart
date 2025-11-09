@@ -14,6 +14,9 @@ class ApiConstant {
   static const resendOtp = "$port/auth/resend-otp";
   static const forgetPassword = "$port/auth/forget-password";
   static const resetPassword = "$port/auth/reset-password";
+  static const RidersignUp = "$port/user";
+  static const RideverifyGmail = "$port/auth/verify-email";
+  static const RideforgetPassword = "$port/auth/forget-password";
 
 
 }

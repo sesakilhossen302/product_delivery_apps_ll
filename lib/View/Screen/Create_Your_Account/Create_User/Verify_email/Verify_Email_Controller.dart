@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../service/api_client.dart';
-import 'OTP_Verify_Email/OTP_Sign_Up.dart';
 
 class VerifyEmailController extends GetxController {
   final TextEditingController emailController = TextEditingController();
@@ -36,7 +35,7 @@ class VerifyEmailController extends GetxController {
       if (response.statusCode == 200 || response.statusCode == 201) {
         Get.snackbar("Success", "OTP sent to $email");
 
-        Get.to(() => OtpSignUp(email: email));
+       // Get.to(() => OtpSignUp(email: email));
       }
 
       else {

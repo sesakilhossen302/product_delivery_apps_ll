@@ -4,9 +4,12 @@ import '../../View/Screen/Authentication_Screen/Forgot_Password/Forgot_Password.
 import '../../View/Screen/Authentication_Screen/OTP_Screen/OTP_Screen.dart';
 import '../../View/Screen/Authentication_Screen/Reset_Password/Reset_Password.dart';
 import '../../View/Screen/Authentication_Screen/Sign_In/Sign_In_Page.dart';
+import '../../View/Screen/Create_Your_Account/Create_Rider/Create_Your_Ride_Account/Ride_OTP/ride_OTP.dart';
+import '../../View/Screen/Create_Your_Account/Create_Rider/Create_Your_Ride_Account/Ride_Verify_Email/Ride_Verify_Email.dart';
 import '../../View/Screen/Create_Your_Account/Create_Rider/Create_Your_Ride_Account/create_Your_Ride_Account.dart';
 import '../../View/Screen/Create_Your_Account/Create_User/Create_Your_Account.dart';
-import '../../View/Screen/Create_Your_Account/Create_User/Verify_email/OTP_Verify_Email/OTP_Sign_Up.dart';
+import '../../View/Screen/Create_Your_Account/Create_User/OTP_Verify_Email/OTP_Sign_Up.dart';
+//import '../../View/Screen/Create_Your_Account/Create_User/Verify_email/OTP_Verify_Email/OTP_Sign_Up.dart';
 import '../../View/Screen/Create_Your_Account/Create_User/Verify_email/verify_email.dart';
 import '../../View/Screen/Details_Page/Details_Page1.dart';
 import '../../View/Screen/Details_Page/Details_Page2.dart';
@@ -47,6 +50,8 @@ class AppRoutes {
   static const fukkScreenSheet2 = "/fukkScreenSheet2";
   static const verifyEmail = "/verifyEmail";
   static const createRiderAccount = "/CreateYourRideAccount";
+  static const rideOtp = "/rideOtp";
+  static const rideVerifyEmail = "/rideVerifyEmail";
 
 
 
@@ -72,5 +77,7 @@ class AppRoutes {
     GetPage(name: fukkScreenSheet2, page: () => FukkScreenSheet2()),
     GetPage(name: verifyEmail, page: () => VerifyEmail()),
     GetPage(name: createRiderAccount, page: () => CreateYourRideAccount()),
+    GetPage(name: rideVerifyEmail, page: () => RideVerifyEmail()),
+    GetPage(name: rideOtp, page: () => RideOtp(email: '',)),
   ];
 }

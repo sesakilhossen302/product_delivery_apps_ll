@@ -14,21 +14,20 @@ class SplashController extends GetxController {
   void startSplash() async {
     Timer(const Duration(seconds: 4), () async {
 
-      //String token = await SharePrefsHelper.getString(AppConstants.bearerToken);
+      String token = await SharePrefsHelper.getString(AppConstants.bearerToken);
 
       bool hasSeenOnboarding = await SharePrefsHelper.getBool(
           SharedPreferenceValue.isOnboarding) ?? false;
 
-      // if (token.isNotEmpty) {
-      //   Get.offNamed(AppRoutes.homePage); // Logged in
-      // } else {
+      if (token.isNotEmpty) {
+        Get.offNamed(AppRoutes.homePage); // Logged in
+      } else {
         if (hasSeenOnboarding) {
           Get.offNamed(AppRoutes.signinpage);
         } else {
           Get.offNamed(AppRoutes.slide); // Onboarding
         }
-      //}
-
+      }
     }
       );
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:product_delivery_apps/service/api_url.dart';
-import '../../../../core/App_Routes/app_routes.dart';
+import 'package:product_delivery_apps/core/App_Routes/app_routes.dart';
 import '../../../Widgegt/Custom_design/Continue_with_Google_Button.dart';
 import '../../../Widgegt/Custom_design/Custom_Buttton_Design.dart';
 import 'Create_Your_Account_Controller.dart';
@@ -19,12 +18,15 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
     CreateYourAccountController(),
   );
 
-  // local UI visibility toggles (keep here or move to controller)
+  // local UI visibility toggles
   bool _isObscure = true;
   bool _isObscure2 = true;
 
   @override
   Widget build(BuildContext context) {
+    const Color primaryColor = Color(0xff139F25);
+    const Color grayText = Color(0xff757575);
+
     return Scaffold(
       backgroundColor: const Color(0xffFFFFFF),
       body: SingleChildScrollView(
@@ -33,178 +35,91 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
           child: Column(
             children: [
               const SizedBox(height: 100),
-              Text(
+              const Text(
                 "Create Your Account",
                 style: TextStyle(
                   fontSize: 27,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xff139F25),
+                  color: primaryColor,
                 ),
               ),
               const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 40),
                 child: Text(
                   "Join us to explore top Canadian-made products, "
-                  "exclusive deals, and great rewards",
+                      "exclusive deals, and great rewards",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xff757575),
+                    color: grayText,
                   ),
                 ),
               ),
               const SizedBox(height: 19),
-              Text(
+              const Text(
                 "Select your role",
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xff757575),
+                  color: grayText,
                 ),
               ),
               const SizedBox(height: 16),
 
-              // role buttons (as before)...
-              GetBuilder<CreateYourAccountController>(
-                builder: (controller) {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      /// User Button
-
-                      GestureDetector(
-                        onTap: (){
-                          //controller.selectRole("RIDER");
-                        },
-                        child: Container(
-                          width: 141,
-                          height: 48,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(6),
-                              color: Color(0xff139F25)
-                          ),
-
-                          child: Center(
-                            child: Text("User",
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-
-
-
+              // Role selection buttons
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  /// User Button (Currently Selected)
+                  Container(
+                    width: 141,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6),
+                      color: primaryColor,
+                    ),
+                    child: const Center(
+                      child: Text(
+                        "User",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
                         ),
                       ),
+                    ),
+                  ),
 
+                  const SizedBox(width: 20),
 
-                      // SizedBox(
-                      //   width: 141,
-                      //   height: 48,
-                      //   child: ElevatedButton(
-                      //     style: ElevatedButton.styleFrom(
-                      //       backgroundColor: controller.buttonIndex == 0
-                      //           ? const Color(0xff139F25)
-                      //           : Colors.white,
-                      //       shape: RoundedRectangleBorder(
-                      //         borderRadius: BorderRadius.circular(6),
-                      //         side: const BorderSide(
-                      //           color: Color(0xff139F25),
-                      //           width: 1,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //     onPressed: () {
-                      //       controller.selectRole("USER");
-                      //       controller.setButtonIndex(0);
-                      //     },
-                      //     child: Text(
-                      //       "User",
-                      //       style: TextStyle(
-                      //         fontSize: 14,
-                      //         fontWeight: FontWeight.w500,
-                      //         color: controller.buttonIndex == 0
-                      //             ? Colors.white
-                      //             : Colors.black,
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-
-                      const SizedBox(width: 20),
-
-                      /// Rider Button
-                      GestureDetector(
-                          onTap: (){
-                            //controller.selectRole("USER");
-                            Get.toNamed(AppRoutes.createRiderAccount);
-                          },
-                          child: Container(
-                            width: 141,
-                            height: 48,
-                            decoration: BoxDecoration(
-                                color: Color(0xffFFFFFF),
-                                borderRadius: BorderRadius.circular(6),
-                                border: Border.all(
-                                    color: Color(0xff139F25),
-                                    width: 1
-
-                                )
-                            ),
-
-                            child: Center(
-                              child: Text(
-                                "Rider",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ),
-                          )
+                  /// Rider Button (Navigates away)
+                  GestureDetector(
+                    onTap: () {
+                      // Navigate to the Rider registration screen
+                      Get.toNamed(AppRoutes.createRiderAccount);
+                    },
+                    child: Container(
+                      width: 141,
+                      height: 48,
+                      decoration: BoxDecoration(
+                          color: const Color(0xffFFFFFF),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: primaryColor, width: 1)),
+                      child: const Center(
+                        child: Text(
+                          "Rider",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
+                          ),
+                        ),
                       ),
-
-                      // SizedBox(
-                      //   width: 141,
-                      //   height: 48,
-                      //   child: ElevatedButton(
-                      //     style: ElevatedButton.styleFrom(
-                      //       backgroundColor: controller.buttonIndex == 1
-                      //           ? const Color(0xff139F25)
-                      //           : Colors.white,
-                      //       shape: RoundedRectangleBorder(
-                      //         borderRadius: BorderRadius.circular(6),
-                      //         side: const BorderSide(
-                      //           color: Color(0xff139F25),
-                      //           width: 1,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //     onPressed: () {
-                      //       Get.toNamed(AppRoutes.createRiderAccount);
-                      //       controller.setButtonIndex(1);
-                      //       controller.selectRole("RIDER");
-                      //     },
-                      //     child: Text(
-                      //       "Rider",
-                      //       style: TextStyle(
-                      //         fontSize: 14,
-                      //         fontWeight: FontWeight.w500,
-                      //         color: controller.buttonIndex == 1
-                      //             ? Colors.white
-                      //             : Colors.black,
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                    ],
-                  );
-                },
+                    ),
+                  )
+                ],
               ),
 
               const SizedBox(height: 23),
@@ -228,6 +143,23 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 16),
+
+                  const Text(
+                    "Phone",
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: authController.phoneController,
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      labelText: "Enter your phone number",
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
 
                   const SizedBox(height: 16),
                   const Text(
@@ -240,23 +172,6 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       labelText: "Enter your email address",
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-                  const Text(
-                    "Phone",
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: authController.phoneController,
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      labelText: "Enter your phone number",
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -315,7 +230,7 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                   Row(
                     children: [
                       Obx(
-                        () => Checkbox(
+                            () => Checkbox(
                           value: authController.agree.value,
                           onChanged: (val) => authController.toggleAgree(val),
                         ),
@@ -323,7 +238,7 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                       const Text(
                         "I agree to the",
                         style: TextStyle(
-                          color: Color(0xff757575),
+                          color: grayText,
                           fontSize: 12,
                         ),
                       ),
@@ -340,7 +255,7 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                       const Text(
                         "and",
                         style: TextStyle(
-                          color: Color(0xff757575),
+                          color: grayText,
                           fontSize: 12,
                         ),
                       ),
@@ -361,11 +276,15 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                   const SizedBox(height: 19),
 
                   // Use your custom button and call controller.createAccount()
-                  CustomButttonDesign(
-                    text: "Continue",
-                    onPressed: () {
-                      authController.createAccount(ApiConstant.signUp);
-                    },
+                  Obx(
+                        () => authController.isLoading.value
+                        ? const Center(child: CircularProgressIndicator(color: primaryColor))
+                        : CustomButttonDesign(
+                      text: "Continue",
+                      onPressed: () {
+                        authController.createAccount();
+                      },
+                    ),
                   ),
 
                   const SizedBox(height: 12),
@@ -386,11 +305,12 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                           "Already have an account? ",
                           style: TextStyle(
                             fontSize: 12,
-                            color: Color(0xff757575),
+                            color: grayText,
                           ),
                         ),
                         TextButton(
                           onPressed: () {
+                            // Assuming you have a signinpage route defined
                             Get.toNamed(AppRoutes.signinpage);
                           },
                           child: const Text(
@@ -398,7 +318,7 @@ class _CreateYourAccountState extends State<CreateYourAccount> {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xff139F25),
+                              color: primaryColor,
                             ),
                           ),
                         ),

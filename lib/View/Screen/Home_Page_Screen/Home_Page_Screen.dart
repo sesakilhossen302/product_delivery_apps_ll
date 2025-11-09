@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../core/App_Routes/app_routes.dart';
+import '../../../helper/shared_prefe/shared_prefe.dart';
 
 class HomePageScreen extends StatefulWidget {
   const HomePageScreen({super.key});
@@ -39,11 +40,80 @@ class _HomePageScreenState extends State<HomePageScreen> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(50),
-                          child: Image.asset(
-                            "assets/images/img_5.png",
-                            height: 50,
-                            width: 50,
-                            fit: BoxFit.cover,
+                          child: GestureDetector(
+                            onTap: (){
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (context) {
+                                  return DraggableScrollableSheet(
+                                    initialChildSize: 0.3,
+                                    minChildSize: 0.2,
+                                    maxChildSize: 0.5,
+                                    builder: (context, scrollController) {
+                                      return Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                                        ),
+                                        child: ListView(
+                                          controller: scrollController,
+                                          children: [
+                                            SizedBox(height: 10),
+                                            Center(
+                                              child: Container(
+                                                width: 50,
+                                                height: 5,
+                                                decoration: BoxDecoration(
+                                                  color: Colors.grey[300],
+                                                  borderRadius: BorderRadius.circular(10),
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(height: 20),
+                                            ListTile(
+                                              leading: Icon(Icons.settings),
+                                              title: Text("Settings"),
+                                              onTap: () {
+
+                                              },
+                                            ),
+                                            ListTile(
+                                              leading: Icon(Icons.info),
+                                              title: Text("About"),
+                                              onTap: () {
+
+                                              },
+                                            ),
+                                            ListTile(
+                                              leading: Icon(Icons.logout),
+                                              title: Text("Logout"),
+                                              onTap: () {
+
+                                                SharePrefsHelper.remove(SharedPreferenceValue.token);
+                                                SharePrefsHelper.remove(SharedPreferenceValue.email);
+                                                SharePrefsHelper.remove(SharedPreferenceValue.isRemember);
+
+
+
+                                                Get.toNamed(AppRoutes.signinpage);
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  );
+                                },
+                              );
+                            },
+                            child: Image.asset(
+                              "assets/images/img_5.png",
+                              height: 50,
+                              width: 50,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
